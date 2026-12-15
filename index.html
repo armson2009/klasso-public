@@ -24,7 +24,7 @@
 <body>
 <main>
 <h1>Politique de confidentialité de KLASSO</h1>
-<p>Version du 07/12/2026.</p>
+<p>Version du 15/12/2026.</p>
 <p><a href="telecharger.html">Télécharger l'application</a></p>
 <p>KLASSO est une application pour l'école primaire ivoirienne : appel, fiches de cours,
 évaluations, suivi des élèves et du personnel, à l'usage des directeurs d'école (DEP), des
@@ -61,7 +61,10 @@ notes et décisions de fin d'année, résultats ASER, et les éventuelles pièce
 certificat médical). Ces fichiers sont stockés dans un espace privé, accessible à l'école concernée et, en lecture seule, à l'agent RH de l'IEPP de l'école (chaque ouverture d'un fichier est enregistrée avec son nom).
 La <strong>photo d'identité</strong> de l'élève, quand l'école l'ajoute, est envoyée dans un autre espace privé ; elle ne sert qu'à l'école et, pour les élèves de CM2 inscrits à un examen (CEPE), au service Examens et Concours de l'IEPP, pour imprimer la fiche de table.</p>
 <p>L'<strong>import d'une liste de classe</strong> à partir d'une photo se fait entièrement sur le téléphone (lecture du texte par ML Kit, sans connexion) : la photo n'est ni envoyée ni conservée ; seuls les élèves que l'enseignant valide sont enregistrés.</p>
-<p><strong>Travail pédagogique</strong> : fiches de cours, évaluations, progressions, visites de classe, bulletins de visite.</p>
+<p><strong>Travail pédagogique</strong> : fiches de cours, évaluations, progressions, visites de classe, bulletins de visite. Le
+<strong>mot du directeur</strong> (message qu'il adresse aux enseignants de son école) est envoyé au serveur et lu par ces enseignants.</p>
+<p><strong>Examens (CEPE)</strong> : les <strong>notes des candidats</strong> (par épreuve, absent ou présent), saisies par le service Examens et Concours
+de l'IEPP, sont conservées sur le serveur avec le barème de la session ; seul ce service les lit et calcule les résultats.</p>
 <p><strong>Journées pédagogiques et réunions</strong> (conseillers pédagogiques, directeurs, Inspecteur) :</p>
 <ul>
 <li>le <strong>rapport de la journée pédagogique</strong> du conseiller (thème, date, contacts et cinq rubriques de texte libre : activités,
@@ -86,6 +89,24 @@ observations de l'enseignant). Les plans de session ne contiennent <strong>aucun
 n'en écrire aucun dans les observations. Les groupes sont constitués sur le téléphone, sans service extérieur.</p>
 <p><strong>Jeu KLASSO Académie</strong> : scores et parties. Dans le classement, chaque joueur apparaît sous un pseudonyme
 (« Joueur XXXX » par défaut) ou, s'il le choisit, sous son vrai nom.</p>
+<p><strong>Abonnement à l'assistant</strong> (facultatif) : l'abonnement se paie <strong>en dehors de l'application</strong>, sur une page de paiement
+de Paystack (prestataire de paiement). KLASSO reçoit de Paystack la référence, le montant, la devise, le moyen de paiement
+(carte, mobile money…), la date et l'adresse e-mail saisie, pour accorder l'accès au compte correspondant ; <strong>aucun numéro de
+carte ni code</strong> ne lui parvient. Ces informations sont gardées pour la comptabilité. L'application n'affiche que l'état de
+l'abonnement (actif jusqu'au…).</p>
+<p><strong>Données techniques</strong> :</p>
+<ul>
+<li><strong>jeton de notification</strong> : un identifiant tiré au hasard sur le téléphone, dont le serveur ne garde qu'une empreinte, pour
+  calculer les rappels de l'appareil ; il est retiré à la déconnexion ;</li>
+<li><strong>confirmation de l'adresse e-mail</strong> : le serveur retient si l'adresse du compte a été confirmée par un code ;</li>
+<li><strong>rapports de plantage</strong> : quand l'application se ferme sur une erreur, un rapport technique (version de l'application,
+  modèle et système du téléphone ou de l'ordinateur, trace de l'erreur, identifiant d'installation) est envoyé à <strong>Firebase
+  Crashlytics</strong> (Google) sur Android et à <strong>Sentry</strong> sur Windows, pour corriger les défauts. Il ne contient <strong>ni nom, ni
+  e-mail, ni identifiant de compte, ni donnée d'élève</strong> ;</li>
+<li><strong>ML Kit</strong> (Google), qui lit sur le téléphone le texte d'une photo de liste et numérise les documents, peut envoyer à
+  Google des données techniques d'utilisation et de diagnostic (modèle du téléphone, version, performances) ; les photos et
+  documents eux-mêmes ne sont pas envoyés.</li>
+</ul>
 <p><strong>Ce que l'application ne collecte pas</strong> : aucune localisation, aucun contact du téléphone, aucun
 identifiant publicitaire. Il n'y a ni publicité, ni outil de mesure d'audience, ni suivi à des fins
 commerciales.</p>
@@ -96,7 +117,9 @@ commerciales.</p>
   du secteur : les services de l'IEPP ne voient que des <strong>chiffres et des documents visés</strong>, jamais la
   liste nominative des élèves ;</li>
 <li>établir les actes administratifs de l'IEPP (attestations de présence) : saisie par l'agent RH, visa de l'Inspecteur, registre numéroté ;</li>
-<li>sécuriser les comptes : limites sur les essais de connexion, validation des inscriptions.</li>
+<li>sécuriser les comptes : limites sur les essais de connexion, validation des inscriptions ;</li>
+<li>accorder l'abonnement à l'assistant après un paiement ;</li>
+<li>corriger les défauts de l'application (rapports de plantage, diagnostics).</li>
 </ul>
 <p>Les données ne sont ni vendues ni cédées à des tiers à des fins commerciales.</p>
 <h2>4. Où sont conservées les données</h2>
@@ -127,6 +150,9 @@ commerciales.</p>
   recommandations tirées des documents officiels du PNAPAS. Aucun nom d'élève ni d'enseignant n'est transmis ; les
   écoles d'un secteur sont envoyées sous un numéro (« École 1 », « École 2 »…) et leur nom n'est remis que sur
   l'appareil. La réponse est gardée sur l'appareil seulement.</li>
+<li><strong>Prestataires techniques</strong> : Google (Firebase Crashlytics et ML Kit, rapports de plantage et diagnostics), Sentry (rapports
+  de plantage de la version Windows) et Paystack (paiement de l'abonnement, hors de l'application) traitent ces données pour le
+  compte de KLASSO, chacun pour la seule fonction décrite ci-dessus.</li>
 </ul>
 <h2>5. Qui peut voir quoi</h2>
 <table>
@@ -151,7 +177,7 @@ commerciales.</p>
 </tr>
 <tr>
 <td>Service Examens et Concours de l'IEPP</td>
-<td>pour les seuls candidats d'un examen (CM2) : nom, prénoms, date de naissance, sexe, matricule, école, photo. Aucun contact des parents</td>
+<td>pour les seuls candidats d'un examen (CM2) : nom, prénoms, date de naissance, sexe, matricule, école, photo, et les notes qu'il saisit. Aucun contact des parents</td>
 </tr>
 <tr>
 <td>Service Pédagogie de l'IEPP</td>
@@ -167,14 +193,15 @@ commerciales.</p>
 </tr>
 <tr>
 <td>Administrateur de KLASSO</td>
-<td>gestion des comptes et du référentiel (DRENA, IEPP, secteurs, écoles)</td>
+<td>gestion des comptes et du référentiel (DRENA, IEPP, secteurs, écoles) ; paiements reçus et abonnements accordés</td>
 </tr>
 </tbody>
 </table>
 <h2>6. Durée de conservation</h2>
 <p>Les données de l'école sont conservées tant que l'école utilise KLASSO, afin de garder l'historique des
 années scolaires. Un compte supprimé est anonymisé (voir ci-dessous). Les journaux techniques de
-suppression sont purgés après 180 jours.</p>
+suppression sont purgés après 180 jours. Les rapports de plantage sont gardés par Crashlytics et Sentry pendant la durée prévue par
+ces services, puis effacés. Les paiements sont conservés pour la comptabilité.</p>
 <p>Le <strong>registre des attestations de présence</strong> est conservé tant que l'IEPP utilise KLASSO : c'est un registre numéroté,
 sans trou, qui garde aussi les attestations annulées (avec leur motif). Une personne retirée du répertoire de l'agent RH
 n'y apparaît plus mais ses attestations déjà établies restent au registre ; elle peut demander la rectification ou la
